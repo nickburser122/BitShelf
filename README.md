@@ -6,15 +6,9 @@ BitShelf is a vanilla JavaScript library and player for NES and SNES game files.
 
 *Illustration, not a captured screenshot.*
 
-## One-time setup
+## Complete package
 
-The binary assets are **not included** in the source files. On a connected computer with Python 3.9+, run this in the project folder:
-
-```sh
-python3 install-assets.py
-```
-
-The installer uses Python’s standard library to retrieve versioned packages from `registry.npmjs.org`, check their SHA-512 digests against registry metadata and populate `assets/`. No npm client, Vite or JavaScript build step is required. The installer does not upload games. It installs:
+The binary assets are included. No installer is required. Choose System default, Light or Dark in the gear menu. The optional install-assets.py restores the following packages:
 
 - DM Sans Variable from Fontsource 5.3.1, including its license.
 - EmulatorJS 4.2.3, including its loader, scripts, styles, compression helpers and translations.
