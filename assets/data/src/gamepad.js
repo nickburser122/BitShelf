@@ -30,7 +30,11 @@ class GamepadHandler {
         window.clearTimeout(this.timeout);
     }
     getGamepads() {
-        return navigator.getGamepads ? navigator.getGamepads() : (navigator.webkitGetGamepads ? navigator.webkitGetGamepads() : []);
+        try {
+            return (navigator.getGamepads && navigator.getGamepads()) || [];
+        } catch(e) {
+            return [];
+        }
     }
     loop() {
         this.updateGamepadState();

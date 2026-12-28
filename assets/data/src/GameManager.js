@@ -68,8 +68,15 @@ class EJS_GameManager {
         return new Promise(async resolve => {
             this.mkdir("/data");
             this.mkdir("/data/saves");
-            this.FS.mount(this.FS.filesystems.IDBFS, { autoPersist: true }, "/data/saves");
-            this.FS.syncfs(true, resolve);
+            const timer = setTimeout(resolve, 4000);
+            const done = () => { clearTimeout(timer); resolve(); };
+            try {
+                this.FS.mount(this.FS.filesystems.IDBFS, { autoPersist: true }, "/data/saves");
+                this.FS.syncfs(true, done);
+            } catch(e) {
+                console.warn("Save storage unavailable", e);
+                done();
+            }
         });
     }
     writeConfigFile() {
@@ -142,6 +149,7 @@ class EJS_GameManager {
             "block_sram_overwrite = false\n" +
             "video_gpu_screenshot = false\n" +
             "audio_latency = 64\n" +
+            "audio_sync = false\n" +
             "video_top_portrait_viewport = true\n" +
             "video_vsync = true\n" +
             "video_smooth = false\n" +
